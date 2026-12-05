@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """All public day-3 examples, plus parser and geometry edge cases."""
 
+import contextlib
+import io
+import runpy
+import sys
 import unittest
+from unittest import mock
 
 from day03 import solve
 
@@ -52,6 +57,14 @@ class EdgeCases(unittest.TestCase):
             solve("##\n#")
         with self.assertRaises(ValueError):
             solve("#x\n##")
+
+    def test_command_line_reads_the_map_and_prints_its_answer(self):
+        stdin = io.StringIO(".##..\n.##.#\n.....\n#.##.\n..##.")
+        stdout = io.StringIO()
+        with mock.patch.object(sys, "stdin", stdin):
+            with contextlib.redirect_stdout(stdout):
+                runpy.run_path("day03.py", run_name="__main__")
+        self.assertEqual(stdout.getvalue(), "2\n")
 
 
 if __name__ == "__main__":
