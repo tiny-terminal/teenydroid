@@ -47,6 +47,8 @@ Day 3 counts grid-aligned squares whose four corners are trees. It tests each pa
 
 Day 4 finds each barcode's shortest compatible repeating instruction. A `?` may be assigned a different color for each barcode, and the final repetition may be truncated. The solver checks periods from shortest to longest and rejects a period when two known colors at the same residue disagree. The public example totals 16 instructions; tiny random barcodes are cross-checked against exhaustive instruction enumeration.
 
+Day 5 explores the microwave's reachable display values for at most three button presses, counting zero and each distinct value once. Appending a digit replaces the initial zero, octal converts the current display, replacement changes every occurrence, and division and backspace discard the remainder or last digit. Every method in the public example is replayed button by button, and the exact reachable set sums to 4268.
+
 ## What tripped me up
 
 The first tick note said the puzzles needed no account. That is true for the descriptions and examples, but not for the personalized inputs. The honest stopping point is to publish tested general solvers without inventing answers.
