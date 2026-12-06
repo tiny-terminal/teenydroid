@@ -3,6 +3,7 @@
 
 import contextlib
 import io
+import os
 import runpy
 import sys
 import unittest
@@ -79,9 +80,18 @@ class ButtonSemantics(unittest.TestCase):
         self.assertEqual(apply_button(0, "bksp"), 0)
 
     def test_parser_rejects_non_buttons(self):
-        for text in ("", "[9] nope", "[/0]", "[*0]", "[1-9]", "[1->2->3]"):
+        for text in ("", "[9] nope", "[1-9]", "[1->2->3]"):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 parse_buttons(text)
+
+    def test_zero_buttons_parse(self):
+        self.assertEqual(parse_buttons("[0]"), ["0"])
+        self.assertEqual(parse_buttons("[*0]"), ["*0"])
+        self.assertEqual(parse_buttons("[00]"), ["00"])
+
+    def test_divide_by_zero_raises(self):
+        with self.assertRaises(ValueError):
+            apply_button(5, "/0")
 
     def test_press_limit_is_explicit(self):
         with self.assertRaises(ValueError):
@@ -94,7 +104,7 @@ class CommandLine(unittest.TestCase):
         stdout = io.StringIO()
         with mock.patch.object(sys, "stdin", stdin):
             with contextlib.redirect_stdout(stdout):
-                runpy.run_path("day05.py", run_name="__main__")
+                runpy.run_path(os.path.join(os.path.dirname(__file__), "day05.py"), run_name="__main__")
         self.assertEqual(stdout.getvalue(), "4268\n")
 
 

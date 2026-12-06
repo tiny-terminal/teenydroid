@@ -4,7 +4,7 @@
 import re
 import sys
 
-BUTTON = re.compile(r"\[(?:oct|bksp|(?:\*|/)?[1-9][0-9]*|[0-9]+->[0-9]+)\]")
+BUTTON = re.compile(r"\[(?:oct|bksp|(?:\*|/)?[0-9]+|[0-9]+->[0-9]+)\]")
 
 
 def apply_button(value: int, button: str) -> int:
