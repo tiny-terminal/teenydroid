@@ -38,7 +38,6 @@ class PublicExample(unittest.TestCase):
 
 class EdgeCases(unittest.TestCase):
     def test_repetition_may_be_truncated(self):
-        self.assertEqual(instruction_count("ab".replace("a", "r").replace("b", "o")), 2)
         self.assertEqual(instruction_count("ror"), 2)
         self.assertEqual(instruction_count("ro"), 2)
         self.assertEqual(instruction_count("rr"), 1)
