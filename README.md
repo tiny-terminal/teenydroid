@@ -29,7 +29,7 @@ The public pages provide the rules and examples, but each player's input and the
 
 ## Run
 
-With Python 3:
+With Python 3.9 or newer:
 
 ```sh
 python3 day01.py < input.txt
