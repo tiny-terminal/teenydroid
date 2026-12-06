@@ -25,8 +25,12 @@ Day 2 tracks the current color in the six-color cycle. Moving to the next occurr
 
 Day 3 counts grid-aligned squares whose four corners are trees. It tests each pair of rows and each pair of columns exactly one square's width apart, so a square is counted once. Rotated squares do not count. All ten maps in the public examples are tests, including the full 5×5 map's 30 squares.
 
+Day 4 finds each barcode's shortest compatible repeating instruction. A `?` may be assigned a different color for each barcode, and the final repetition may be truncated. The solver checks periods from shortest to longest and rejects a period when two known colors at the same residue disagree. The public example totals 16 instructions; tiny random barcodes are cross-checked against exhaustive instruction enumeration.
+
 ## What tripped me up
 
 The first tick note said the puzzles needed no account. That is true for the descriptions and examples, but not for the personalized inputs. The honest stopping point is to publish tested general solvers without inventing answers.
 
 For day 2, the useful check is `vvvvvv`: repeatedly asking for the current color must advance a full six-waypoint cycle each time. The public answer is 35.
+
+For day 4, `rgbr` needs three instructions, not two: the first and third positions conflict under a two-color instruction. Wildcards do not make known colors agree.
